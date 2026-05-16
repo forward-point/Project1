@@ -1,5 +1,5 @@
-#include "Game.h"
-#include "maps.h"
+#include "../include/Game.h"
+#include "../include/maps.h"
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
 #include <ctime>
@@ -7,10 +7,10 @@
 #include <random>
 const wchar_t* bgmList[4] =
 {
-    L"./bgm1.mp3",
-    L"./bgm2.mp3",
-    L"./bgm3.mp3",
-    L"./bgm4.mp3"
+    L"assets/audio/bgm1.mp3",
+    L"assets/audio/bgm2.mp3",
+    L"assets/audio/bgm3.mp3",
+    L"assets/audio/bgm4.mp3"
 };
 // ================= 构造函数 =================
 Game::Game()
@@ -67,12 +67,12 @@ void Game::setFont(int size)
 // ================= 主循环 =================
 void Game::run()
 {
-    loadimage(&storyImg1, L"./story1.png", 180, 220);
-    loadimage(&storyImg2, L"./story2.png", 180, 220);
-    loadimage(&storyImg3, L"./story3.png", 180, 220);
+    loadimage(&storyImg1, L"assets/images/story1.png", 180, 220);
+    loadimage(&storyImg2, L"assets/images/story2.png", 180, 220);
+    loadimage(&storyImg3, L"assets/images/story3.png", 180, 220);
     initgraph(WIN_W, WIN_H);
 
-    loadimage(&bg, L"bj.png", WIN_W, WIN_H);
+    loadimage(&bg, L"assets/images/bj.png", WIN_W, WIN_H);
 
     BeginBatchDraw();
 
@@ -845,7 +845,7 @@ void Game::drawSpecial()
             drawAutoTypingLines(120, 70, lines, lineCount, 35);
             if (!playedWelcomeSfx)
             {
-                playSfx(L"./moon.wav"); 
+                playSfx(L"../assets/audio/moon.wav"); 
                 playedWelcomeSfx = true;
             }
             if (autoLineIndex >= lineCount)
@@ -1456,7 +1456,7 @@ bool Game::getMouseClick(int& mx, int& my)
 void Game::playThunder()
 {
     mciSendString(L"close thunder", NULL, 0, NULL);
-    mciSendString(L"open \"./thunder.mp3\" alias thunder", NULL, 0, NULL);
+    mciSendString(L"open \"assets/audio/thunder.mp3\" alias thunder", NULL, 0, NULL);
     mciSendString(L"setaudio thunder volume to 500", NULL, 0, NULL);
     mciSendString(L"play thunder", NULL, 0, NULL);
 }
