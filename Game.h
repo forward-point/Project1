@@ -7,7 +7,6 @@
 
 using namespace std;
 
-// ================= 常量 =================
 const int WIN_W = 800;
 const int WIN_H = 600;
 
@@ -23,8 +22,6 @@ const int PAD_H = 20;
 
 const int TOTAL_STAR = 3;
 const int C_ROWS = 5;
-
-// ================= 状态 =================
 enum MainState
 {   
     MAIN_MENU,
@@ -40,8 +37,6 @@ enum GameState
     FAILED,
     PASSED
 };
-
-// ================= 特殊模式砖块 =================
 struct Block
 {
     int x, y, w, h, type;

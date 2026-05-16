@@ -177,7 +177,7 @@ void Game::globalControl()
 
         if (getMouseClick(mx, my))
         {
-            // 主页音乐按钮
+            
             for (int i = 0; i < 4; i++)
             {
                 int x1 = 120 + i * 150;
@@ -194,7 +194,7 @@ void Game::globalControl()
                 }
             }
 
-            // 挑战模式音乐按钮
+            
             for (int i = 0; i < 4; i++)
             {
                 int x1 = 120 + i * 150;
@@ -392,7 +392,7 @@ void Game::drawMenu()
     setbkmode(TRANSPARENT);
     settextcolor(YELLOW);
     setFont(60);
-    outtextxy(180, 150, L"神秘打砖块");
+    outtextxy(180, 150, L"打砖块秘境");
     setFont(35);
     outtextxy(250, 300, L"1  Special Quest");
     outtextxy(250, 370, L"2  Challenge Mode");
@@ -652,9 +652,7 @@ void Game::drawSpecial()
         }
         else if (storyStep == 1)
         {
-            putimage(20, 340, &storyImg1);
-
-            // 全屏半透明黑幕
+            putimage(20, 340, &storyImg1);          
             drawAlphaRect(0, 0, WIN_W, WIN_H, RGB(0, 0, 0), 90);
 
             setbkmode(TRANSPARENT);
@@ -672,8 +670,6 @@ void Game::drawSpecial()
             settextcolor(YELLOW);
 
             setFont(22);
-
-
         }
 
         else if (storyStep == 2)
@@ -857,8 +853,7 @@ void Game::drawSpecial()
                 settextcolor(YELLOW);
                 setFont(20);
                 outtextxy(560, 540, L"完结");
-            }
-             stopBgm();
+            }             
             return;
         }
         return;
