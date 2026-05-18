@@ -456,7 +456,8 @@ void Game::buildBlocks(int map[][31], int rows)
         default_random_engine((unsigned)time(NULL))
     );
 
-    for (int i = 0; i < TOTAL_STAR; i++)
+    int starTotal = min(TOTAL_STAR, (int)blocks.size());
+    for (int i = 0; i < starTotal; i++)
     {
         blocks[ids[i]].isStar = true;
     }
@@ -845,7 +846,7 @@ void Game::drawSpecial()
             drawAutoTypingLines(120, 70, lines, lineCount, 35);
             if (!playedWelcomeSfx)
             {
-                playSfx(L"../assets/audio/moon.wav"); 
+                playSfx(L"assets/audio/moon.wav"); 
                 playedWelcomeSfx = true;
             }
             if (autoLineIndex >= lineCount)
@@ -1108,6 +1109,9 @@ void Game::initChallengeMode(int mode)
 // ================= 更新挑战模式 =================
 void Game::updateChallenge()
 {
+    if (c_gameOver)
+        return;
+
     // 还没选难度
     if (c_mode == 0)
         return;
